@@ -1,0 +1,5 @@
+alcohol,nighttime,n,fatal_n,fatal_share,ci_lower,ci_upper,lighting,alcohol_status,group_label
+0,0,27324,6392,0.23393353828136437,0.2289516199038233,0.23899026102394083,Daytime,No recorded alcohol involvement,No recorded alcohol involvement · Daytime
+1,0,2847,914,0.3210396909027046,0.30414071708202856,0.338420974174336,Daytime,Alcohol involved,Alcohol involved · Daytime
+0,1,14386,4195,0.2916029473098846,0.28423224651944723,0.29908491800027903,Nighttime,No recorded alcohol involvement,No recorded alcohol involvement · Nighttime
+1,1,7184,2694,0.375,0.3638744851132234,0.38625912940605045,Nighttime,Alcohol involved,Alcohol involved · Nighttime

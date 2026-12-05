@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An evidence-led data story about recorded fatal and serious-injury crashes in North Carolina from 2016 through 2025.">
+  <title>After Dark | North Carolina severe crash patterns</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to story</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <p class="eyebrow">IDS702 · Individual extra credit</p>
+      <p class="byline">Yihan Wang · Duke University MIDS</p>
+    </div>
+  </header>
+
+  <main id="story">
+    <section class="hero" aria-labelledby="story-title">
+      <div class="hero__texture" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="kicker">North Carolina · 2016—2025</p>
+        <h1 id="story-title">After Dark</h1>
+        <p class="dek">What a decade of recorded severe crashes reveals about lighting, alcohol involvement, and severity.</p>
+        <p class="hero__author">A data story by <strong>Yihan Wang</strong></p>
+        <p class="hero__note">The evidence in this story comes from recorded fatal and serious-injury crashes—not every crash, every trip, or every driver.</p>
+      </div>
+      <div class="hero__stat" aria-label="51,741 recorded severe crashes in the analytical sample">
+        <p class="stat-label">The analytical sample</p>
+        <p class="hero-number" data-stat="n_total">—</p>
+        <p class="stat-caption">recorded fatal and serious-injury crashes</p>
+        <div class="severity-split" aria-label="Fatal and serious-injury counts">
+          <div><span class="split-number" data-stat="n_fatal">—</span><span>fatal</span></div>
+          <div><span class="split-number" data-stat="n_serious_injury">—</span><span>serious injury</span></div>
+        </div>
+      </div>
+      <p class="scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></p>
+    </section>
+
+    <section class="intro prose" aria-labelledby="question-heading">
+      <p class="section-number">01 / THE QUESTION</p>
+      <h2 id="question-heading">Darkness changes the composition of severity.</h2>
+      <p>Across a decade of North Carolina records, a larger share of nighttime crashes in this selected severe-crash population was fatal. Alcohol involvement was associated with a higher fatal share in daylight and darkness alike. The important question is not only what the raw percentages show, but what they can—and cannot—support.</p>
+      <p class="callout"><strong>Read the denominator.</strong> Every percentage below is the share of recorded fatal and serious-injury crashes in the named group. It is not the chance that any trip ends in a fatality.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="chapter-trend">
+      <div class="chapter-heading prose">
+        <p class="section-number">02 / A DECADE OF CHANGE</p>
+        <h2 id="chapter-trend">The first year stands apart.</h2>
+        <p>Annual counts grew after 2016, but the fatal share did not move in a simple upward or downward line. The 2016 point is notably higher than the rest of the series. The reason is not established here.</p>
+      </div>
+      <div class="scrolly" data-story="annual" data-step="0">
+        <div class="sticky-visual" aria-label="Annual fatal share chart">
+          <div class="visual-label"><span>Fatal share</span><span>Recorded severe crashes</span></div>
+          <div id="annual-chart" class="chart-shell" role="img" aria-label="Annual fatal proportions from 2016 to 2025"></div>
+          <div id="annual-detail" class="chart-detail" aria-live="polite"></div>
+          <label class="select-label" for="year-select">Inspect a year</label>
+          <select id="year-select" class="control-select"></select>
+          <div class="fallback"><img src="assets/figures/annual-fatal-share.png" alt="Line chart of annual fatal share with 2016 visibly higher than the later years."></div>
+        </div>
+        <div class="steps">
+          <article class="step" data-step="0"><p>Over these ten years, the observed fatal share is highest in 2016 and then settles into a narrower band.</p></article>
+          <article class="step" data-step="1"><p><strong>2016: <span data-annual="2016">—</span></strong> of 3,600 recorded severe crashes were fatal.</p></article>
+          <article class="step" data-step="2"><p>From 2017 through 2025, the annual fatal share ranges from <strong>25.5%</strong> to <strong>28.2%</strong>. The faded 2016 point is a reminder not to let one year define the decade.</p></article>
+          <article class="step" data-step="3"><p>Why was 2016 higher? This dataset alone does not establish a reporting change, policy shift, or historical cause. The honest answer is: <strong>unknown.</strong></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="chapter-map">
+      <div class="chapter-heading prose">
+        <p class="section-number">03 / WHERE PATTERNS APPEAR</p>
+        <h2 id="chapter-map">A county map is a starting point, not a ranking.</h2>
+        <p>County-level aggregation helps locate where these recorded patterns appear without exposing crash IDs or exact coordinates. Toggle between the number of eligible records and their fatal share. Counties with fewer than 100 eligible observations are muted by default.</p>
+      </div>
+      <div class="scrolly" data-story="map" data-step="0">
+        <div class="sticky-visual map-visual" aria-label="County-level North Carolina map">
+          <div class="visual-label"><span id="map-title">Eligible records</span><span>County aggregation</span></div>
+          <div id="county-map" class="map-shell" role="img" aria-label="Choropleth map of North Carolina counties"></div>
+          <div class="map-controls" role="group" aria-label="Map measure">
+            <button class="toggle-button is-active" data-map-mode="count">Record count</button>
+            <button class="toggle-button" data-map-mode="share">Fatal share</button>
+          </div>
+          <div class="map-detail" id="map-detail" aria-live="polite">Select a county to inspect its aggregated summary.</div>
+          <label class="select-label" for="county-select">Inspect a county without hovering</label>
+          <select id="county-select" class="control-select"><option value="">Choose a county</option></select>
+          <p class="map-source">Boundary geometry: U.S. Census cartographic county boundaries distributed through us-atlas. Crash data are aggregated before display.</p>
+          <div class="fallback"><p>With JavaScript disabled, the county-level summary remains available in <code>data/derived/county_summary.csv</code>; no individual crash locations are published.</p></div>
+        </div>
+        <div class="steps">
+          <article class="step" data-step="0"><p>Counts show where the selected dataset contains more recorded severe crashes. They are not population- or traffic-exposure-adjusted risk.</p></article>
+          <article class="step" data-step="1"><p>Switch to <strong>fatal share</strong> to ask a different question: within a county's recorded severe crashes, what fraction were fatal?</p></article>
+          <article class="step" data-step="2"><p>Small denominators can create unstable percentages. Gray counties are not “safe”; they are counties where this comparison has fewer than 100 eligible observations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="chapter-light">
+      <div class="chapter-heading prose">
+        <p class="section-number">04 / DAYLIGHT VS DARKNESS</p>
+        <h2 id="chapter-light">Darkness is associated with a larger fatal share.</h2>
+        <p>The broad lighting classification puts daylight beside three dark categories: lighted roadway, roadway not lighted, and unknown roadway lighting. Dawn, dusk, and other/unknown categories are excluded from the primary comparison.</p>
+      </div>
+      <div class="scrolly compact-scrolly" data-story="lighting" data-step="0">
+        <div class="sticky-visual" aria-label="Daylight and nighttime comparison">
+          <div class="visual-label"><span>Fatal share</span><span>Unadjusted comparison</span></div>
+          <div id="lighting-chart" class="chart-shell" role="img" aria-label="Daytime and nighttime fatal share comparison"></div>
+          <div id="lighting-detail" class="chart-detail" aria-live="polite"></div>
+          <div class="fallback"><img src="assets/figures/alcohol-lighting-share.png" alt="Static comparison of fatal shares by daylight and nighttime conditions."></div>
+        </div>
+        <div class="steps">
+          <article class="step" data-step="0"><p>Daylight records: <strong data-lighting="Daytime">—</strong> fatal. Nighttime records: <strong data-lighting="Nighttime">—</strong> fatal.</p></article>
+          <article class="step" data-step="1"><p>The difference is <strong data-stat="nighttime_gap_pp">—</strong> percentage points in this selected severe-crash population.</p></article>
+          <article class="step" data-step="2"><p>This is an observational, unadjusted comparison. It does not measure crash risk per mile, per driver, or per trip.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter chapter--focus" aria-labelledby="chapter-alcohol">
+      <div class="chapter-heading prose">
+        <p class="section-number">05 / THE CENTRAL COMPARISON</p>
+        <h2 id="chapter-alcohol">Alcohol changes the picture in both lighting groups.</h2>
+        <p>If alcohol involvement is recorded, the fatal share is higher in daylight and at night. The gaps are similar in size. That pattern is useful evidence for what to investigate next—but it is not, by itself, evidence of an alcohol-by-nighttime interaction.</p>
+      </div>
+      <div class="scrolly" data-story="alcohol" data-step="0">
+        <div class="sticky-visual" aria-label="Alcohol involvement and lighting subgroup comparison">
+          <div class="visual-label"><span id="alcohol-chart-title">Fatal share</span><span>Four observed subgroups</span></div>
+          <div id="alcohol-chart" class="chart-shell" role="img" aria-label="Fatal share by alcohol involvement and lighting condition"></div>
+          <div id="alcohol-detail" class="chart-detail" aria-live="polite"></div>
+          <div class="chart-controls" role="group" aria-label="Alcohol chart measure">
+            <button class="toggle-button is-active" data-alcohol-mode="share">Fatal share</button>
+            <button class="toggle-button" data-alcohol-mode="count">Subgroup count</button>
+          </div>
+          <div class="fallback"><img src="assets/figures/alcohol-lighting-share.png" alt="Static grouped comparison of fatal shares for alcohol-involved and non-alcohol-involved records by lighting condition."></div>
+        </div>
+        <div class="steps">
+          <article class="step" data-step="0"><p>Without recorded alcohol involvement, fatal shares are <strong>23.4%</strong> in daylight and <strong>29.2%</strong> at night.</p></article>
+          <article class="step" data-step="1"><p>Add the alcohol-involved groups: <strong>32.1%</strong> in daylight and <strong>37.5%</strong> at night. The nighttime alcohol-involved group has the highest observed fatal share.</p></article>
+          <article class="step" data-step="2"><p>Daylight gap: <strong>8.71 percentage points</strong> (2,847 records with alcohol involvement; 27,324 without).</p></article>
+          <article class="step" data-step="3"><p>Nighttime gap: <strong>8.34 percentage points</strong> (7,184 records with alcohol involvement; 14,386 without).</p></article>
+          <article class="step" data-step="4"><p>Similar gaps are not proof of equal effects, and the highest subgroup percentage is not a significance test. Formal interaction testing comes next.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" aria-labelledby="chapter-model">
+      <div class="chapter-heading prose">
+        <p class="section-number">06 / LOOKING BEYOND RAW PERCENTAGES</p>
+        <h2 id="chapter-model">Adjustment changes the question.</h2>
+        <p>Several crash characteristics overlap. A logistic model asks how the fatal-versus-serious-injury odds are associated with one factor while accounting for the others in the model. The forest plot shows a local additive refit on the same selected sample.</p>
+      </div>
+      <div class="scrolly compact-scrolly" data-story="model" data-step="0">
+        <div class="sticky-visual" aria-label="Adjusted odds ratio forest plot">
+          <div class="visual-label"><span>Adjusted odds ratio</span><span>Reference line = 1</span></div>
+          <div id="model-chart" class="chart-shell" role="img" aria-label="Forest plot of adjusted odds ratios"></div>
+          <div id="model-detail" class="chart-detail" aria-live="polite"></div>
+          <div class="fallback"><img src="assets/figures/model-forest.png" alt="Static forest plot of adjusted odds ratios for five model terms."></div>
+        </div>
+        <div class="steps">
+          <article class="step" data-step="0"><p>Alcohol involvement is associated with about <strong data-model="Alcohol involvement">—</strong> higher odds of a fatal outcome in this local refit.</p></article>
+          <article class="step" data-step="1"><p>Speeding and nighttime are also positively associated with fatal outcome odds; motorcycle involvement is lower in this selected outcome population.</p></article>
+          <article class="step" data-step="2"><p>An odds ratio of 1.45 means about 45% higher <em>odds</em>, not 45 percentage points higher probability. The confidence interval is not a causal effect range.</p></article>
+          <article class="step" data-step="3"><p>The local alcohol × nighttime likelihood-ratio test is <strong>p = 0.224</strong>. That is insufficient evidence that the alcohol association differs by lighting condition; it does not prove the associations are identical.</p></article>
+        </div>
+      </div>
+      <div class="method-note prose"><p><strong>Attribution note.</strong> This story's forest plot is a reproducible local additive refit using the selected sample. The group IDS702 project reported a preferred model with county-clustered standard errors and a county-clustered interaction test of p = 0.3419; that collaborative result is not silently presented as an individual re-estimation.</p></div>
+    </section>
+
+    <section class="chapter limitations" aria-labelledby="chapter-limits">
+      <div class="chapter-heading prose">
+        <p class="section-number">07 / WHAT THE DATA CANNOT TELL US</p>
+        <h2 id="chapter-limits">A careful boundary is part of the result.</h2>
+      </div>
+      <div class="limits-grid">
+        <article><span class="limit-index">01</span><h3>Selected outcomes</h3><p>The source records fatal and serious-injury crashes. Less-severe crashes are not in the denominator.</p></article>
+        <article><span class="limit-index">02</span><h3>No exposure denominator</h3><p>Counts are not rates per mile, resident, vehicle, or trip. We cannot call a county “most dangerous” from this map.</p></article>
+        <article><span class="limit-index">03</span><h3>Observational design</h3><p>Associations may reflect confounding, reporting differences, or dependence by place and time. They do not establish causality.</p></article>
+        <article><span class="limit-index">04</span><h3>Broad categories</h3><p>“Nighttime” combines multiple dark roadway-lighting categories; dawn and dusk are excluded from the primary comparison.</p></article>
+        <article><span class="limit-index">05</span><h3>Model scope</h3><p>The model explains patterns in a selected crash population. Its AUC is close to 0.59, so it is not a reliable individual-crash prediction system.</p></article>
+        <article><span class="limit-index">06</span><h3>2016 remains unresolved</h3><p>The elevated 2016 fatal share is a visible pattern, not a solved historical explanation.</p></article>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="chapter-takeaway">
+      <div class="closing__inner prose">
+        <p class="section-number">08 / THE TAKEAWAY</p>
+        <h2 id="chapter-takeaway">The next question is more specific than “Is night dangerous?”</h2>
+        <p>In these recorded severe-crash data, darkness is associated with a higher fatal share. Alcohol involvement is associated with a higher fatal share in both daylight and darkness. The evidence does not show that the alcohol association is stronger at night.</p>
+        <p>That distinction points toward better follow-up: combine crash records with traffic exposure, road design, enforcement, and local context before making policy decisions. County patterns are leads for investigation, not verdicts.</p>
+        <div class="closing-rule"></div>
+        <p class="closing-meta"><strong>After Dark</strong><br>Yihan Wang · Duke University · Master in Interdisciplinary Data Science<br>IDS702 · Individual Extra Credit · Fall 2026</p>
+      </div>
+    </section>
+
+    <section class="notes prose" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Sources, methods, and attribution</h2>
+      <details open><summary>Data and external sources</summary>
+        <ul>
+          <li><a href="https://ncdot.maps.arcgis.com/home/item.html?id=967bdaaadb4a4c1eb3e3d4e849b43719">NCDOT Fatal and Serious Injury Crashes dataset</a>, downloaded by the group project on November 4, 2026.</li>
+          <li><a href="https://www.ncdot.gov/initiatives-policies/safety/traffic-safety/Pages/Crash-Data.aspx">NCDOT crash data information</a>.</li>
+          <li><a href="https://www.nhtsa.gov/risky-driving/drunk-driving">NHTSA: drunk driving</a> and <a href="https://www.nhtsa.gov/risky-driving/speeding">speeding</a>.</li>
+          <li><a href="https://highways.fhwa.dot.gov/safety/proven-safety-countermeasures/lighting">FHWA: roadway lighting</a>.</li>
+          <li>County boundary asset: <a href="https://github.com/topojson/us-atlas">us-atlas</a> county TopoJSON, distributed under its repository terms; geometry is used only for aggregation display.</li>
+        </ul>
+      </details>
+      <details><summary>Methodology</summary>
+        <p>The primary sample retains records with fatal outcome, recorded alcohol, recorded speeding, primary day/night lighting, motorcycle involvement, valid positive vehicle count, and a 2016–2025 year. Daylight is coded 0; the three “Dark - …” categories are coded 1. Dawn, dusk, other, and unknown lighting account for 2,176 exclusions. Pointwise 95% Wilson intervals are shown for descriptive proportions.</p>
+        <p>The local model is an additive logistic regression with alcohol, speeding, nighttime, motorcycle involvement, vehicle count, centered year, centered-year squared, and a 2016 indicator. Its conventional standard errors are for story interpretation. The original group project is credited for the collaborative data preparation and preferred county-clustered inference; see <code>docs/source_attribution.md</code>.</p>
+      </details>
+      <details><summary>Individual work, group reuse, and AI disclosure</summary>
+        <p>This is an individual extra-credit story developed from the group's NCDOT project dataset and shared data-cleaning foundation. Yihan Wang was the group's Member 1 for data preparation, validation, descriptive statistics, exploratory analysis, and related report sections. This story adds an individual editorial narrative, aggregated county visualization, interaction design, and a local model refit.</p>
+        <p>AI assistance was used for code scaffolding, implementation suggestions, editing, and QA planning. All data transformations, numerical checks, interpretation, and final content require the student's review. See <code>docs/ai_assistance_log.md</code>; do not treat this disclosure as a substitute for confirming course or contest rules.</p>
+      </details>
+      <p class="small-print">Built as a self-contained static site. The local fallback implementation is used because Quarto and Closeread were not installed in the build environment on December 5, 2026. No public deployment or competition submission has been made.</p>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript-notice">
+      JavaScript is disabled. The key findings remain available in the prose, and the static audit figures are available in <code>assets/figures/</code>. For the county aggregation, open <code>data/derived/county_summary.csv</code>.
+    </div>
+  </noscript>
+
+  <script src="assets/js/d3.v7.min.js"></script>
+  <script src="assets/js/topojson-client.min.js"></script>
+  <script src="assets/js/story.js"></script>
+</body>
+</html>
+

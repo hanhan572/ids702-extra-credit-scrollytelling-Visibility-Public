@@ -1,0 +1,14 @@
+{
+  "n_total": 51741,
+  "n_fatal": 14195,
+  "n_serious_injury": 37546,
+  "fatal_share": 0.2743,
+  "n_alcohol": 10031,
+  "n_nighttime": 21570,
+  "n_daytime": 30171,
+  "daylight_share": 0.2422,
+  "nighttime_share": 0.3194,
+  "nighttime_gap_pp": 7.7226,
+  "interaction_p": 0.224,
+  "model_note": "Adjusted estimates are a local additive logistic refit. The course group's final inference used county-clustered standard errors and is separately attributed in the methodology notes."
+}

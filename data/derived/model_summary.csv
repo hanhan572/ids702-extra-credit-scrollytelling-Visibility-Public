@@ -1,0 +1,6 @@
+term,label,estimate,std_error,odds_ratio,ci_lower,ci_upper,p_value,estimate_source
+alcohol,Alcohol involvement,0.37120839117238236,0.02513843664968123,1.4494851018152404,1.37979792231133,1.5226918568371914,2.4066554284902477e-49,Local additive logistic refit; conventional (unclustered) standard errors
+speeding,Speeding,0.481863092182435,0.025092654513161106,1.6190881043085368,1.5413851948853872,1.700708102174508,3.469575839477328e-82,Local additive logistic refit; conventional (unclustered) standard errors
+nighttime,Nighttime,0.27044454859708716,0.0213181427691893,1.3105469230510882,1.25691585818213,1.366466359969977,7.059609006872832e-37,Local additive logistic refit; conventional (unclustered) standard errors
+motorcycle,Motorcycle involvement,-0.2639350504568389,0.03037591813529521,0.7680234208071282,0.7236323278842437,0.8151376772136696,3.657816460287651e-18,Local additive logistic refit; conventional (unclustered) standard errors
+num_vehicles,Vehicle count,0.03097995834178701,0.013795406335376048,1.0314648314137582,1.0039487377262524,1.0597350825431413,0.024725022111669024,Local additive logistic refit; conventional (unclustered) standard errors

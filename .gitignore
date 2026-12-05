@@ -1,0 +1,9 @@
+.DS_Store
+.Rproj.user/
+.quarto/
+data/source/*.csv
+data/private/
+_site/
+*.html
+!index.html
+*.log

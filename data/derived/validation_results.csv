@@ -1,0 +1,26 @@
+metric,observed,expected,status
+raw rows,53917,53917,PASS
+raw columns,32,32,PASS
+unique non-missing crash IDs,53917,53917,PASS
+missing crash IDs,0,0,PASS
+duplicated crash IDs,0,0,PASS
+completely duplicated rows,0,0,PASS
+CSV parsing problems,0,0,PASS
+date conversion failures,0,0,PASS
+date minimum,2016-01-01,2016-01-01,PASS
+date maximum,2025-12-31,2025-12-31,PASS
+primary analytical rows,51741,51741,PASS
+primary fatal rows,14195,14195,PASS
+primary serious-injury rows,37546,37546,PASS
+primary exclusions,2176,2176,PASS
+year-centering transformation,TRUE,TRUE,PASS
+valid fatal coding,TRUE,TRUE,PASS
+valid binary predictors,TRUE,TRUE,PASS
+valid vehicle counts,TRUE,TRUE,PASS
+primary missingness,0,0,PASS
+lighting subgroup total,51741,51741,PASS
+annual totals,51741,51741,PASS
+county total,51741,51741,PASS
+county join duplicates,0,0,PASS
+valid proportions,TRUE,TRUE,PASS
+valid confidence intervals,TRUE,TRUE,PASS
